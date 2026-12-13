@@ -1,0 +1,18 @@
+<app-video-stage (readyChange)="stageReady.set($event)" />
+
+<app-header [theme]="theme()" (cycleTheme)="cycleTheme()" />
+
+<main id="top">
+  <div class="wrap">
+    <app-hero [isReady]="stageReady()" />
+    <app-experience />
+    <app-projects />
+    <app-skills />
+    <app-contact />
+
+    <footer class="foot">
+      <span>MAHESHKUMAR S · SOFTWARE ENGINEER · 3 YEARS EXPERIENCE</span>
+      <span>07 PROJECTS · ANGULAR · REACT · FLUTTER · DJANGO · ELECTRON</span>
+    </footer>
+  </div>
+</main>

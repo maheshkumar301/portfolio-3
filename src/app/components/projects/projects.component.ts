@@ -25,6 +25,7 @@ import {
             type="button"
             class="tab-btn"
             role="tab"
+            [attr.data-filter]="tab.key"
             [attr.aria-selected]="activeFilter() === tab.key"
             [class.is-active]="activeFilter() === tab.key"
             (click)="activeFilter.set(tab.key)"

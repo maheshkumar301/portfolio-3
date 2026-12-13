@@ -1,0 +1,17 @@
+{
+  "hosting": {
+    "site": "maheshprofile-portfolio",
+    "public": "dist/profile-website/browser",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  }
+}

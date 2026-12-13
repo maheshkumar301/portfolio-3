@@ -19,6 +19,7 @@ import {
           <button
             type="button"
             class="theme-btn"
+            id="theme-btn"
             aria-label="Switch color theme"
             (click)="cycleTheme.emit()"
           >

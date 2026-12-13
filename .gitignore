@@ -38,6 +38,8 @@ build/
 
 # Logs & temporary files
 *.log
+firebase-debug*.log
+.firebase/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*

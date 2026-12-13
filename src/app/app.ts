@@ -1,5 +1,6 @@
 import { AfterViewInit, Component, OnDestroy, signal } from '@angular/core';
 import { ContactComponent } from './components/contact/contact.component';
+import { CursorComponent } from './components/cursor/cursor.component';
 import { ExperienceComponent } from './components/experience/experience.component';
 import { HeaderComponent } from './components/header/header.component';
 import { HeroComponent } from './components/hero/hero.component';
@@ -13,6 +14,7 @@ const THEME_ORDER: ThemeMode[] = ['paper', 'sage', 'charcoal'];
 @Component({
   selector: 'app-root',
   imports: [
+    CursorComponent,
     VideoStageComponent,
     HeaderComponent,
     HeroComponent,

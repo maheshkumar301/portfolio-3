@@ -7,6 +7,7 @@ import { HeroComponent } from './components/hero/hero.component';
 import { ProjectsComponent } from './components/projects/projects.component';
 import { SkillsComponent } from './components/skills/skills.component';
 import { VideoStageComponent } from './components/video-stage/video-stage.component';
+import { Workspace3dComponent } from './components/workspace-3d/workspace-3d.component';
 import { ThemeMode } from './data/portfolio.data';
 
 const THEME_ORDER: ThemeMode[] = ['paper', 'sage', 'charcoal'];
@@ -18,6 +19,7 @@ const THEME_ORDER: ThemeMode[] = ['paper', 'sage', 'charcoal'];
     VideoStageComponent,
     HeaderComponent,
     HeroComponent,
+    Workspace3dComponent,
     ExperienceComponent,
     ProjectsComponent,
     SkillsComponent,

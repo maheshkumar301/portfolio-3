@@ -45,8 +45,8 @@ export const RESUME_DOWNLOAD_NAME = 'Maheshkumar_Full_Stack_Resume.pdf';
 
 // Optional: paste your free Web3Forms access key (https://web3forms.com) or Google Apps Script / Worker URL
 // to receive visitor resume downloads & contact inquiries directly in your private inbox.
-export const WEB3FORMS_ACCESS_KEY = '';
-export const LEAD_WEBHOOK_URL = '';
+export const WEB3FORMS_ACCESS_KEY: string = '';
+export const LEAD_WEBHOOK_URL: string = 'https://script.google.com/macros/s/AKfycbyNId1XBZPtuQTfjrlClBIDrGVE3VZ2hDcHU6rGAqgv26v-cvZXtvSTXjKYDZLdFPsNfg/exec';
 export const SCROLL_VIDEO_URL =
   'https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/45567745-d826-44a2-a5ce-7ef670944e60.mp4';
 

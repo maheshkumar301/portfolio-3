@@ -132,13 +132,27 @@ export class LeadGateService {
 
   private async dispatchLead(record: LeadRecord): Promise<'remote' | 'local'> {
     if (LEAD_WEBHOOK_URL) {
+      const isAppsScript = LEAD_WEBHOOK_URL.includes('script.google.com');
       const res = await fetch(LEAD_WEBHOOK_URL, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        redirect: 'follow',
+        headers: isAppsScript
+          ? { 'Content-Type': 'text/plain;charset=utf-8' }
+          : { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(record),
       });
       if (!res.ok) {
         throw new Error('Could not submit request. Please try again.');
+      }
+      try {
+        const json = (await res.json()) as { ok?: boolean; error?: string };
+        if (json.ok === false) {
+          throw new Error(json.error || 'Submission rejected.');
+        }
+      } catch (err) {
+        if (err instanceof Error && err.message !== 'Unexpected end of JSON input') {
+          if (err.name !== 'SyntaxError') throw err;
+        }
       }
       return 'remote';
     }

@@ -4,9 +4,11 @@ import {
   PROJECTS_LIST,
   ProjectCategory,
 } from '../../data/portfolio.data';
+import { ProjectDemoComponent } from '../project-demo/project-demo.component';
 
 @Component({
   selector: 'app-projects',
+  imports: [ProjectDemoComponent],
   template: `
     <section class="section" id="works" aria-labelledby="works-heading">
       <div class="section-head">
@@ -44,10 +46,29 @@ import {
               <div class="proj-scope">{{ item.scope }}</div>
             </div>
             <p class="proj-desc">{{ item.description }}</p>
-            <div class="proj-stack">{{ item.stack }}</div>
+            <div class="proj-right">
+              <div class="proj-stack">{{ item.stack }}</div>
+              <button
+                type="button"
+                class="demo-btn"
+                (click)="selectedDemo.set(item.index)"
+              >
+                Live Demo &rarr;
+              </button>
+            </div>
           </article>
         }
       </div>
+
+      @if (selectedDemo(); as demoIdx) {
+        @defer (on immediate) {
+          <app-project-demo
+            [projectIndex]="demoIdx"
+            (closed)="selectedDemo.set(null)"
+            (selectIndex)="selectedDemo.set($event)"
+          />
+        }
+      }
     </section>
   `,
   styles: [
@@ -135,6 +156,13 @@ import {
         color: var(--fg-soft);
       }
 
+      .proj-right {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
       .proj-stack {
         font-family: var(--mono);
         font-size: 11.5px;
@@ -142,7 +170,28 @@ import {
         text-align: left;
       }
 
+      .demo-btn {
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.04em;
+        color: var(--accent);
+        padding: 4px 10px;
+        border: 1px solid var(--rule-strong);
+        border-radius: 3px;
+        background: var(--bg);
+        transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      }
+
+      .demo-btn:hover {
+        background: var(--accent);
+        color: #ffffff;
+        border-color: var(--accent);
+      }
+
       @media (min-width: 820px) {
+        .proj-right {
+          align-items: flex-end;
+        }
         .proj-stack {
           text-align: right;
         }
@@ -153,6 +202,7 @@ import {
 export class ProjectsComponent {
   protected readonly filters = PROJECT_FILTERS;
   protected readonly activeFilter = signal<ProjectCategory>('all');
+  protected readonly selectedDemo = signal<string | null>(null);
 
   protected readonly visibleProjects = computed(() => {
     const f = this.activeFilter();

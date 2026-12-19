@@ -20,7 +20,7 @@ import { LeadGateService } from '../../services/lead-gate.service';
             systems, offline POS terminals, logistics trackers, and production REST APIs.
           </p>
           <div class="actions">
-            <a class="btn-solid" href="#works">View 07 Projects</a>
+            <a class="btn-solid" href="#works">View 08 Projects</a>
             <button type="button" class="btn-outline" (click)="openResume()">
               Download Resume (PDF)
             </button>

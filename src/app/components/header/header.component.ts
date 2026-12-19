@@ -10,8 +10,8 @@ import { LeadGateService } from '../../services/lead-gate.service';
         <a href="#top" class="mark">Maheshkumar S</a>
         <nav class="nav" aria-label="Primary navigation">
           <a href="#experience">Experience</a>
-          <a href="#works">Work (07)</a>
-          <a href="#skills">Stack (25)</a>
+          <a href="#works">Work (08)</a>
+          <a href="#skills">Stack (26)</a>
           <button type="button" class="nav-link" (click)="openResume()">Resume</button>
           <button
             type="button"

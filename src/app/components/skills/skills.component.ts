@@ -8,7 +8,7 @@ import { SKILL_GROUPS } from '../../data/portfolio.data';
       <div class="section-head">
         <div>
           <span class="kicker">03 · Technical Stack</span>
-          <h2 id="skills-heading">25 Tools &amp; Frameworks</h2>
+          <h2 id="skills-heading">26 Tools &amp; Frameworks</h2>
         </div>
         <p class="section-sub">
           Across web interfaces, mobile &amp; desktop runtimes, backend APIs, and production

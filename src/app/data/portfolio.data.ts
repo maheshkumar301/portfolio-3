@@ -59,10 +59,10 @@ export const KPI_METRICS: KpiMetric[] = [
     note: '01/2024 – PRESENT (3 YRS)',
   },
   {
-    target: 7,
+    target: 8,
     pad: 2,
     title: 'Shipped Projects',
-    note: '4 ENTERPRISE · 3 UTILITIES',
+    note: '4 ENTERPRISE · 4 UTILITIES',
   },
   {
     target: 4,
@@ -71,7 +71,7 @@ export const KPI_METRICS: KpiMetric[] = [
     note: 'WEB · MOBILE · DESKTOP · API',
   },
   {
-    target: 25,
+    target: 26,
     pad: 2,
     title: 'Core Technologies',
     note: 'ANGULAR · REACT · FLUTTER · DJANGO',
@@ -126,9 +126,9 @@ export const EXPERIENCE_LIST: ExperienceItem[] = [
 ];
 
 export const PROJECT_FILTERS: { key: ProjectCategory; label: string }[] = [
-  { key: 'all', label: 'All (07)' },
+  { key: 'all', label: 'All (08)' },
   { key: 'enterprise', label: 'Enterprise Web (04)' },
-  { key: 'mobile', label: 'Flutter Mobile (05)' },
+  { key: 'mobile', label: 'Flutter Mobile (06)' },
   { key: 'desktop', label: 'Desktop (01)' },
 ];
 
@@ -196,6 +196,15 @@ export const PROJECTS_LIST: ProjectItem[] = [
     stack: 'Flutter · Android',
     categories: ['mobile'],
   },
+  {
+    index: '08',
+    title: 'Finezo — Offline Expense Tracker',
+    scope: 'Flutter · SQLite · Cash & Account',
+    description:
+      'Offline expense and income tracker managing Hand Cash and Bank Account balances with a visual spending dashboard.',
+    stack: 'Flutter · Dart · SQLite',
+    categories: ['mobile'],
+  },
 ];
 
 export const SKILL_GROUPS: SkillGroup[] = [
@@ -218,13 +227,14 @@ export const SKILL_GROUPS: SkillGroup[] = [
   },
   {
     title: 'Backend & Data',
-    count: '06',
+    count: '07',
     items: [
       'Python',
       'Django',
       'Django REST Framework',
       'REST APIs',
       'PostgreSQL',
+      'SQLite',
       'HL7 Integration',
     ],
   },

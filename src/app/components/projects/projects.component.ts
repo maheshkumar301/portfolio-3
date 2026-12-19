@@ -1,20 +1,20 @@
 import { Component, computed, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import {
   PROJECT_FILTERS,
   PROJECTS_LIST,
   ProjectCategory,
 } from '../../data/portfolio.data';
-import { ProjectDemoComponent } from '../project-demo/project-demo.component';
 
 @Component({
   selector: 'app-projects',
-  imports: [ProjectDemoComponent],
+  imports: [RouterLink],
   template: `
     <section class="section" id="works" aria-labelledby="works-heading">
       <div class="section-head">
         <div>
           <span class="kicker">02 · Selected Work</span>
-          <h2 id="works-heading">07 Shipped Projects</h2>
+          <h2 id="works-heading">08 Shipped Projects</h2>
         </div>
         <p class="section-sub">
           Production enterprise platforms and Flutter mobile utilities built end-to-end.
@@ -48,27 +48,13 @@ import { ProjectDemoComponent } from '../project-demo/project-demo.component';
             <p class="proj-desc">{{ item.description }}</p>
             <div class="proj-right">
               <div class="proj-stack">{{ item.stack }}</div>
-              <button
-                type="button"
-                class="demo-btn"
-                (click)="selectedDemo.set(item.index)"
-              >
-                Live Demo &rarr;
-              </button>
+              <a class="demo-btn" [routerLink]="['/demo', item.index]">
+                Open Live App &rarr;
+              </a>
             </div>
           </article>
         }
       </div>
-
-      @if (selectedDemo(); as demoIdx) {
-        @defer (on immediate) {
-          <app-project-demo
-            [projectIndex]="demoIdx"
-            (closed)="selectedDemo.set(null)"
-            (selectIndex)="selectedDemo.set($event)"
-          />
-        }
-      }
     </section>
   `,
   styles: [
@@ -171,11 +157,13 @@ import { ProjectDemoComponent } from '../project-demo/project-demo.component';
       }
 
       .demo-btn {
+        display: inline-flex;
+        align-items: center;
         font-family: var(--mono);
         font-size: 11px;
         letter-spacing: 0.04em;
         color: var(--accent);
-        padding: 4px 10px;
+        padding: 5px 11px;
         border: 1px solid var(--rule-strong);
         border-radius: 3px;
         background: var(--bg);
@@ -202,7 +190,6 @@ import { ProjectDemoComponent } from '../project-demo/project-demo.component';
 export class ProjectsComponent {
   protected readonly filters = PROJECT_FILTERS;
   protected readonly activeFilter = signal<ProjectCategory>('all');
-  protected readonly selectedDemo = signal<string | null>(null);
 
   protected readonly visibleProjects = computed(() => {
     const f = this.activeFilter();

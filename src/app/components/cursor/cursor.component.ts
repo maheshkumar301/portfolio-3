@@ -305,8 +305,6 @@ export class CursorComponent implements AfterViewInit, OnDestroy {
     if (el.id === 'theme-btn') return 'THEME';
     if (el.getAttribute('data-filter')) return 'FILTER';
     const href = el.getAttribute('href') || '';
-    if (href.startsWith('mailto:')) return 'EMAIL';
-    if (href.startsWith('tel:')) return 'CALL';
     if (href.startsWith('http')) return 'LINK';
     if (el.tagName === 'BUTTON') return 'ACT';
     return 'VIEW';

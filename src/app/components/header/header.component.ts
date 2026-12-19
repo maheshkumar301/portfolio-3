@@ -1,9 +1,6 @@
-import { Component, input, output } from '@angular/core';
-import {
-  RESUME_DOWNLOAD_NAME,
-  RESUME_PDF_PATH,
-  ThemeMode,
-} from '../../data/portfolio.data';
+import { Component, inject, input, output } from '@angular/core';
+import { ThemeMode } from '../../data/portfolio.data';
+import { LeadGateService } from '../../services/lead-gate.service';
 
 @Component({
   selector: 'app-header',
@@ -15,7 +12,7 @@ import {
           <a href="#experience">Experience</a>
           <a href="#works">Work (07)</a>
           <a href="#skills">Stack (25)</a>
-          <a [href]="resumePath" [attr.download]="resumeName">Resume</a>
+          <button type="button" class="nav-link" (click)="openResume()">Resume</button>
           <button
             type="button"
             class="theme-btn"
@@ -66,13 +63,15 @@ import {
         gap: clamp(16px, 2.6vw, 32px);
       }
 
-      .nav a {
+      .nav a,
+      .nav .nav-link {
         font-size: 14px;
         color: var(--fg-soft);
         transition: color 0.2s ease;
       }
 
-      .nav a:hover {
+      .nav a:hover,
+      .nav .nav-link:hover {
         color: var(--fg);
       }
 
@@ -122,7 +121,8 @@ import {
           padding: 7px 12px;
           font-size: 13px;
         }
-        .nav a:not(.nav-cta) {
+        .nav a:not(.nav-cta),
+        .nav .nav-link {
           display: none;
         }
       }
@@ -130,11 +130,14 @@ import {
   ],
 })
 export class HeaderComponent {
+  private readonly gate = inject(LeadGateService);
+
   readonly theme = input.required<ThemeMode>();
   readonly cycleTheme = output<void>();
 
-  protected readonly resumePath = RESUME_PDF_PATH;
-  protected readonly resumeName = RESUME_DOWNLOAD_NAME;
+  protected openResume(): void {
+    this.gate.openResumeModal();
+  }
 
   protected themeLabel(mode: ThemeMode): string {
     if (mode === 'sage') return 'Sage';

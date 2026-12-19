@@ -1,9 +1,6 @@
-import { Component, OnInit, input, signal } from '@angular/core';
-import {
-  KPI_METRICS,
-  RESUME_DOWNLOAD_NAME,
-  RESUME_PDF_PATH,
-} from '../../data/portfolio.data';
+import { Component, OnInit, inject, input, signal } from '@angular/core';
+import { KPI_METRICS } from '../../data/portfolio.data';
+import { LeadGateService } from '../../services/lead-gate.service';
 
 @Component({
   selector: 'app-hero',
@@ -24,16 +21,10 @@ import {
           </p>
           <div class="actions">
             <a class="btn-solid" href="#works">View 07 Projects</a>
-            <a
-              class="btn-outline"
-              [href]="resumePath"
-              [attr.download]="resumeName"
-            >
+            <button type="button" class="btn-outline" (click)="openResume()">
               Download Resume (PDF)
-            </a>
-            <button type="button" class="btn-outline" (click)="copyEmail()">
-              {{ copied() ? 'Copied!' : 'Copy Email' }}
             </button>
+            <a class="btn-outline" href="#contact">Send Inquiry</a>
           </div>
         </div>
       </div>
@@ -240,12 +231,10 @@ import {
   ],
 })
 export class HeroComponent implements OnInit {
+  private readonly gate = inject(LeadGateService);
   readonly isReady = input<boolean>(false);
 
   protected readonly metrics = KPI_METRICS;
-  protected readonly resumePath = RESUME_PDF_PATH;
-  protected readonly resumeName = RESUME_DOWNLOAD_NAME;
-  protected readonly copied = signal(false);
   protected readonly displayValues = signal<string[]>(
     KPI_METRICS.map((m) => String(m.target).padStart(m.pad, '0')),
   );
@@ -270,14 +259,7 @@ export class HeroComponent implements OnInit {
     requestAnimationFrame(tick);
   }
 
-  protected copyEmail(): void {
-    if (!navigator.clipboard) return;
-    navigator.clipboard
-      .writeText('maheshkumar30102@gmail.com')
-      .then(() => {
-        this.copied.set(true);
-        setTimeout(() => this.copied.set(false), 2000);
-      })
-      .catch(() => {});
+  protected openResume(): void {
+    this.gate.openResumeModal();
   }
 }

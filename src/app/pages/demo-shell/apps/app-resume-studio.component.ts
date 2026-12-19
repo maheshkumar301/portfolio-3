@@ -94,6 +94,7 @@ import { Component, signal } from '@angular/core';
       .tag { font-family: var(--mono); font-size: 11px; padding: 3px 9px; border: 1px solid var(--rule-strong); border-radius: 99px; animation: coinPop 0.28s var(--ease); }
       .err-box { padding: 8px 10px; border: 1px solid #b91c1c; border-radius: 6px; font-family: var(--mono); font-size: 11px; color: #b91c1c; background: var(--bg); animation: shakeX 0.3s ease; }
       .ok-box { padding: 8px 10px; border: 1px solid var(--accent); border-radius: 6px; font-family: var(--mono); font-size: 11px; color: var(--accent); background: var(--bg); animation: coinPop 0.35s var(--ease); }
+      @media (max-width: 480px) { .editor-box, .a4-sheet { padding: 14px; } .a4-sheet { min-height: auto; } .a4-head h2 { font-size: 21px; } }
     `,
   ],
 })

@@ -74,7 +74,7 @@ import { LeadGateService } from '../../services/lead-gate.service';
       }
 
       .hero h1 {
-        font-size: clamp(36px, 6vw, 76px);
+        font-size: clamp(30px, 6vw, 76px);
         font-weight: 500;
         line-height: 0.99;
         letter-spacing: -0.035em;

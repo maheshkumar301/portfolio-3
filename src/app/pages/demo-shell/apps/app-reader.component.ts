@@ -66,8 +66,9 @@ import { Component, ElementRef, NgZone, OnDestroy, computed, signal, viewChild }
       .fld textarea { padding: 10px; border: 1px solid var(--rule-strong); border-radius: 6px; background: var(--bg); color: var(--fg); font: inherit; font-size: 13px; }
       .pbar { height: 4px; background: var(--rule); border-radius: 99px; overflow: hidden; }
       .pbar i { display: block; height: 100%; background: var(--accent); }
-      .viewport { height: 330px; overflow-y: auto; padding: 18px; background: var(--bg); border: 1px solid var(--rule-strong); border-radius: 10px; display: flex; flex-direction: column; gap: 14px; line-height: 1.65; color: var(--fg-soft); }
+      .viewport { height: clamp(220px, 42vh, 330px); overflow-y: auto; padding: 18px; background: var(--bg); border: 1px solid var(--rule-strong); border-radius: 10px; display: flex; flex-direction: column; gap: 14px; line-height: 1.65; color: var(--fg-soft); }
       .err-box { padding: 8px 10px; border: 1px solid #b91c1c; border-radius: 6px; font-family: var(--mono); font-size: 11px; color: #b91c1c; background: var(--bg); animation: shakeX 0.3s ease; }
+      @media (max-width: 480px) { .box, .phone-box, .viewport { padding: 12px; } }
     `,
   ],
 })

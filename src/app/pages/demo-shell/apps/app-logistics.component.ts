@@ -101,12 +101,13 @@ const MILESTONES = ['1. Booked', '2. Customs Cleared', '3. In Transit', '4. Deli
       .badge { font-family: var(--mono); font-size: 10.5px; padding: 3px 8px; border-radius: 99px; border: 1px solid var(--rule-strong); }
       .badge.ok { border-color: var(--accent); color: var(--accent); }
       .inline-form { display: flex; gap: 6px; flex-wrap: wrap; }
-      .inline-form input { flex: 1; min-width: 110px; height: 34px; padding: 0 9px; border: 1px solid var(--rule-strong); border-radius: 4px; background: var(--bg); color: var(--fg); font: inherit; font-size: 12.5px; }
+      .inline-form input { flex: 1; min-width: 0; height: 34px; padding: 0 9px; border: 1px solid var(--rule-strong); border-radius: 4px; background: var(--bg); color: var(--fg); font: inherit; font-size: 12.5px; }
       .btn-solid { height: 34px; padding: 0 14px; border-radius: 4px; background: var(--fg); color: var(--bg); font-size: 12.5px; font-weight: 500; }
       .row-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
       .route-svg { width: 100%; height: auto; }
       .chk { display: flex; align-items: center; gap: 6px; font-size: 12.5px; cursor: pointer; }
       .err-box { padding: 8px 10px; border: 1px solid #b91c1c; border-radius: 6px; font-family: var(--mono); font-size: 11px; color: #b91c1c; animation: shakeX 0.3s ease; }
+      @media (max-width: 480px) { .inline-form { flex-direction: column; } .inline-form input, .inline-form .btn-solid { width: 100%; } .box, .driver-box { padding: 12px; } }
     `,
   ],
 })

@@ -121,13 +121,13 @@ const SERVICES = [
   styles: [
     `
       .med-shell { display: flex; flex-direction: column; gap: 16px; }
-      .top-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+      .top-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: 10px; }
       .kpi, .lifecycle-card, .col-box, .visit-card { padding: 16px; background: var(--bg-alt); border: 1px solid var(--rule); border-radius: 10px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03); }
       .kpi span, .lbl { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.06em; color: var(--accent); }
       .kpi b { font-size: 26px; font-weight: 500; }
       .track-line { height: 5px; background: var(--rule); border-radius: 99px; overflow: hidden; }
       .track-line i { display: block; height: 100%; background: var(--accent); transition: width 0.45s var(--ease); }
-      .life-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; }
+      .life-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 100px), 1fr)); gap: 8px; }
       .life-pill { padding: 10px 8px; border: 1px solid var(--rule-strong); border-radius: 8px; background: var(--bg); display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11.5px; color: var(--fg-soft); transition: transform 0.25s var(--ease), border-color 0.25s ease; }
       .life-pill.passed { border-color: color-mix(in srgb, var(--accent) 45%, var(--rule)); color: var(--fg); }
       .life-pill.on { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06); }
@@ -138,6 +138,7 @@ const SERVICES = [
       .fld { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--fg-soft); }
       .fld input, .fld select { height: 38px; padding: 0 10px; border: 1px solid var(--rule-strong); border-radius: 6px; background: var(--bg); color: var(--fg); font: inherit; }
       .btn-solid { height: 40px; padding: 0 16px; border-radius: 8px; background: var(--fg); color: var(--bg); font-size: 13px; font-weight: 500; transition: transform 0.2s ease, background 0.2s ease; }
+      @media (max-width: 480px) { .kpi, .lifecycle-card, .col-box, .visit-card { padding: 12px; } .kpi b { font-size: 20px; } }
       .btn-solid:hover { background: var(--accent); color: #fff; transform: translateY(-1px); }
       .visit-card { background: var(--bg); gap: 10px; animation: popIn 0.3s var(--ease); }
       .row-top, .row-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }

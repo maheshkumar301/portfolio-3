@@ -116,7 +116,16 @@ import { AppVaultComponent } from './apps/app-vault.component';
       .lbl { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.06em; color: var(--accent); }
       .story-desc { font-size: 15.5px; color: var(--fg); line-height: 1.5; }
       .try-hint { font-family: var(--mono); font-size: 11.5px; color: var(--accent); font-weight: 500; }
-      .arch-panel { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; animation: popIn 0.3s var(--ease); }
+      .arch-panel { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; animation: popIn 0.3s var(--ease); }
+      @media (max-width: 680px) {
+        .app-top { position: static; padding: 10px 14px; gap: 10px; }
+        .top-right { width: 100%; justify-content: space-between; }
+        .app-switcher { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; gap: 6px; padding-bottom: 2px; }
+        .sw-btn { flex-shrink: 0; width: 28px; height: 28px; }
+        .back-link, .theme-btn, .arch-toggle { height: 30px; padding: 0 10px; font-size: 10.5px; }
+        .app-main { padding: 16px 14px 36px; gap: 14px; }
+        .story-strip { padding: 14px; }
+      }
       .arch-card { padding: 16px; background: var(--bg-alt); border: 1px solid var(--rule); border-radius: 10px; display: flex; flex-direction: column; gap: 6px; }
       .muted { font-size: 12.5px; color: var(--fg-soft); }
       .code { padding: 8px; font-family: var(--mono); font-size: 10.5px; background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; white-space: pre-wrap; }

@@ -109,6 +109,7 @@ interface SecretRecord {
       .cipher { font-family: var(--mono); font-size: 11px; color: var(--fg-soft); word-break: break-all; margin-top: 3px; }
       .muted { font-size: 12.5px; color: var(--fg-soft); }
       .err-box { padding: 8px 10px; border: 1px solid #b91c1c; border-radius: 6px; font-family: var(--mono); font-size: 11px; color: #b91c1c; background: var(--bg); width: 100%; animation: shakeX 0.3s ease; }
+      @media (max-width: 480px) { .lock-card, .box { padding: 14px; } .item-row { flex-direction: column; align-items: flex-start; } }
     `,
   ],
 })

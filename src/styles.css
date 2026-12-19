@@ -107,8 +107,53 @@ main,
 .exp-row > *,
 .proj-item > *,
 .two-col > *,
-.ledger-cell {
+.ledger-cell,
+.app-page,
+.app-main,
+.workspace-body,
+.app-page div,
+.app-page section,
+.app-page article,
+.app-page aside {
   min-width: 0;
+}
+
+.app-page pre {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.app-page .err-box,
+.app-page .ok-box {
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--bg);
+  border: 1px solid;
+  font-family: var(--mono);
+  font-size: 11px;
+}
+
+.app-page .err-box {
+  border-color: #b91c1c;
+  color: #b91c1c;
+  animation: shakeX 0.3s ease;
+}
+
+.app-page .ok-box {
+  border-color: var(--accent);
+  color: var(--accent);
+  animation: coinPop 0.35s var(--ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-page *,
+  [data-reveal] {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 .wrap {

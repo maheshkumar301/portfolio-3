@@ -246,7 +246,7 @@ interface PlacedBet {
       .sports-shell, .matches-col, .slip-col, .admin-grid { display: flex; flex-direction: column; gap: 14px; }
       .top-bar, .match-meta, .payout-row, .ticket-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
       .tabs, .wallet-bar, .sport-filters, .quick-stakes, .match-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-      .tab, .f-pill, .mini-btn, .btn-outline, .match-meta, .lbl, .err-box, .ok-box, .b-status { font-family: var(--mono); font-size: 11px; }
+      .tab, .f-pill, .mini-btn, .btn-outline, .match-meta, .lbl, .b-status { font-family: var(--mono); font-size: 11px; }
       .tab, .f-pill, .mini-btn, .btn-outline { height: 34px; padding: 0 12px; border: 1px solid var(--rule-strong); border-radius: 6px; background: var(--bg-alt); color: var(--fg); }
       .tab.on, .f-pill.on, .mini-btn.primary { background: var(--fg); color: var(--bg); border-color: var(--fg); }
       .wallet-pill { font-family: var(--mono); font-size: 12.5px; padding: 6px 12px; border: 1px solid var(--accent); border-radius: 6px; background: var(--bg-alt); }
@@ -266,7 +266,7 @@ interface PlacedBet {
       .team-name { font-size: 16px; font-weight: 500; }
       .team-name.right { text-align: right; }
       .score-box { font-family: var(--mono); font-size: 20px; font-weight: 500; padding: 6px 14px; border: 1px solid var(--rule-strong); border-radius: 6px; background: var(--bg); font-variant-numeric: tabular-nums; }
-      .odds-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
+      .odds-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 100px), 1fr)); gap: 8px; }
       .odds-btn { padding: 10px 12px; border: 1px solid var(--rule-strong); border-radius: 8px; background: var(--bg); display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; transition: transform .15s ease, border-color .2s ease; }
       .odds-btn:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--accent); }
       .odds-btn.picked { border-color: var(--accent); background: var(--accent); color: #fff; }
@@ -279,11 +279,9 @@ interface PlacedBet {
       .fld input { height: 38px; padding: 0 10px; color: var(--fg); font-family: var(--mono); font-size: 13px; }
       .place-btn { height: 42px; border-radius: 8px; background: var(--fg); color: var(--bg); font-size: 13.5px; font-weight: 500; }
       .place-btn:hover { background: var(--accent); color: #fff; }
-      .err-box, .ok-box { padding: 8px 10px; border-radius: 6px; background: var(--bg); border: 1px solid; }
-      .err-box { border-color: #b91c1c; color: #b91c1c; animation: shakeX .3s ease; }
-      .ok-box { border-color: var(--accent); color: var(--accent); animation: coinPop .35s var(--ease); }
       .ticket-row { padding: 8px 0; border-bottom: 1px dashed var(--rule); font-size: 12.5px; }
       .b-status { padding: 2px 7px; border: 1px solid var(--rule-strong); border-radius: 4px; }
+      @media (max-width: 480px) { .match-card, .slip-card { padding: 12px; } .team-name { font-size: 13.5px; } .score-box { font-size: 16px; padding: 4px 10px; } .odds-row { grid-template-columns: 1fr; } }
     `,
   ],
 })

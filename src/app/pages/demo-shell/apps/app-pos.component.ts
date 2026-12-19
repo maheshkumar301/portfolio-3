@@ -147,6 +147,7 @@ const MENU: MenuItem[] = [
       .q-btn { height: 26px; width: 26px; padding: 0; }
       .q-btn.wide { width: auto; padding: 0 10px; }
       .menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      @media (max-width: 480px) { .menu-grid { grid-template-columns: 1fr; } .sync-visual { padding: 10px; gap: 4px; } .sync-visual .node { font-size: 10px; } .box, .kds-card { padding: 12px; } }
       .m-card { padding: 11px; border: 1px solid var(--rule-strong); border-radius: 8px; background: var(--bg); display: flex; justify-content: space-between; font-size: 13px; transition: transform 0.15s ease, border-color 0.2s ease; }
       .m-card:hover { border-color: var(--accent); transform: translateY(-2px); }
       .m-card:active { transform: scale(0.97); }

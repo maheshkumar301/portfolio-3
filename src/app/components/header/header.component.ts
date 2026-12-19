@@ -126,6 +126,27 @@ import { LeadGateService } from '../../services/lead-gate.service';
           display: none;
         }
       }
+
+      @media (max-width: 420px) {
+        .mark {
+          font-size: 13.5px;
+          min-width: 0;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+        .nav {
+          gap: 6px;
+          flex-shrink: 0;
+        }
+        .nav .theme-btn {
+          padding: 4px 6px;
+          font-size: 10px;
+        }
+        .nav .nav-cta {
+          padding: 6px 10px;
+          font-size: 12px;
+        }
+      }
     `,
   ],
 })

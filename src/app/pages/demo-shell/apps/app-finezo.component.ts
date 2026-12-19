@@ -116,7 +116,7 @@ interface LedgerRow {
   styles: [
     `
       .fz-shell, .box, .split-info { display: flex; flex-direction: column; gap: 12px; }
-      .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+      .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: 10px; }
       .kpi, .box { padding: 16px; background: var(--bg-alt); border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03); display: flex; flex-direction: column; gap: 8px; }
       .flow-toast { padding: 10px 14px; border-radius: 8px; background: color-mix(in srgb, var(--accent) 12%, var(--bg)); border: 1px solid var(--accent); display: flex; gap: 8px; align-items: center; font-family: var(--mono); font-size: 11.5px; color: var(--fg); animation: coinPop 0.35s var(--ease); }
       .kpi span, .lbl { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.06em; color: var(--accent); }
@@ -136,6 +136,7 @@ interface LedgerRow {
       .plus { color: var(--accent); }
       .muted, .split-info { font-size: 12px; color: var(--fg-soft); }
       .err-box { padding: 8px 10px; border: 1px solid #b91c1c; border-radius: 6px; font-family: var(--mono); font-size: 11px; color: #b91c1c; background: var(--bg); animation: shakeX 0.3s ease; }
+      @media (max-width: 480px) { .kpi, .box { padding: 12px; } .kpi b { font-size: 20px; } }
     `,
   ],
 })

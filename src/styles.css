@@ -262,3 +262,40 @@ main,
   0%, 100% { opacity: 1; transform: scale(1); }
   50% { opacity: 0.65; transform: scale(1.06); }
 }
+
+@keyframes oddsUp {
+  0% { background: color-mix(in srgb, var(--accent) 22%, transparent); border-color: var(--accent); }
+  100% { background: transparent; }
+}
+
+@keyframes oddsDown {
+  0% { background: rgba(180, 83, 9, 0.22); border-color: #b45309; }
+  100% { background: transparent; }
+}
+
+@keyframes playBall {
+  0%, 100% { left: 6%; }
+  50% { left: 88%; }
+}
+
+.app-page .num {
+  font-variant-numeric: tabular-nums;
+}
+
+.app-page .st-ok {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--rule-strong));
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg));
+}
+
+.app-page .st-warn {
+  color: #b45309;
+  border-color: rgba(180, 83, 9, 0.4);
+  background: rgba(180, 83, 9, 0.08);
+}
+
+.app-page .st-bad {
+  color: #b91c1c;
+  border-color: rgba(185, 28, 28, 0.42);
+  background: rgba(185, 28, 28, 0.08);
+}

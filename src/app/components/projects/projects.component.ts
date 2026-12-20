@@ -49,7 +49,7 @@ import {
             <div class="proj-right">
               <div class="proj-stack">{{ item.stack }}</div>
               <a class="demo-btn" [routerLink]="['/demo', item.index]">
-                Open Live App &rarr;
+                Open Interactive App &rarr;
               </a>
             </div>
           </article>
@@ -162,18 +162,18 @@ import {
         font-family: var(--mono);
         font-size: 11px;
         letter-spacing: 0.04em;
-        color: var(--accent);
-        padding: 5px 11px;
+        color: var(--fg);
+        padding: 6px 12px;
         border: 1px solid var(--rule-strong);
-        border-radius: 3px;
+        border-radius: 4px;
         background: var(--bg);
         transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
       }
 
       .demo-btn:hover {
-        background: var(--accent);
-        color: #ffffff;
-        border-color: var(--accent);
+        background: var(--fg);
+        color: var(--bg);
+        border-color: var(--fg);
       }
 
       @media (min-width: 820px) {

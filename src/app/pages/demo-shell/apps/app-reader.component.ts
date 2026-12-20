@@ -4,50 +4,54 @@ import { Component, ElementRef, NgZone, OnDestroy, computed, signal, viewChild }
   selector: 'app-live-reader',
   template: `
     <div class="read-grid">
-      <div class="box">
-        <span class="lbl">TELEPROMPTER &amp; AUTO-SCROLL SETTINGS</span>
+      <div class="box" [class.ghost]="playing()">
+        <span class="lbl">READING CONTROLS</span>
         <div class="row-wrap">
           <button type="button" class="btn-solid" (click)="togglePlay()">
-            {{ playing() ? '❚❚ Pause Scroll' : '▶ Play Auto-Scroll' }}
+            {{ playing() ? 'Pause Scroll' : 'Start Auto-Scroll' }}
           </button>
           <button type="button" class="chip" (click)="dir.set(dir() === 1 ? -1 : 1)">
-            Direction: {{ dir() === 1 ? 'Down ↓' : 'Up ↑' }}
+            {{ dir() === 1 ? 'Down' : 'Up' }}
+          </button>
+          <button type="button" class="chip" [class.on]="mirrored()" (click)="mirrored.set(!mirrored())">
+            Mirror Text
           </button>
           <button type="button" class="chip" (click)="resetTop()">Top</button>
         </div>
 
         <label class="fld">
-          <span>Speed: <b>{{ speed() }}x</b> (0.5x – 5x)</span>
+          <span>Scroll Speed: <b class="num">{{ speed() }}x</b></span>
           <input type="range" min="0.5" max="5" step="0.5" [value]="speed()" (input)="speed.set(+val($event))" />
         </label>
 
         <label class="fld">
-          <span>Font Size: <b>{{ fontSize() }}px</b></span>
-          <input type="range" min="13" max="22" step="1" [value]="fontSize()" (input)="fontSize.set(+val($event))" />
+          <span>Text Size: <b class="num">{{ fontSize() }}px</b></span>
+          <input type="range" min="14" max="24" step="1" [value]="fontSize()" (input)="fontSize.set(+val($event))" />
         </label>
 
         <label class="fld">
-          <span>Edit Script Text *</span>
+          <span>Script Text *</span>
           <textarea rows="5" [value]="scriptText()" (input)="onScriptEdit($event)"></textarea>
         </label>
 
-        @if (errMsg()) {
-          <p class="err-box" role="alert">{{ errMsg() }}</p>
-        }
+        @if (errMsg()) { <p class="err-box" role="alert">{{ errMsg() }}</p> }
       </div>
 
-      <div class="phone-box">
+      <div class="prompter-stage">
         <div class="row-between">
-          <span class="lbl" [class.scrolling]="playing()">
-            {{ playing() ? '▶ AUTO-SCROLLING LIVE' : '❚❚ PAUSED' }}
-          </span>
-          <span class="lbl">{{ progress() }}%</span>
+          <span class="lbl">{{ playing() ? 'AUTO-SCROLLING' : 'PAUSED' }}</span>
+          <span class="lbl num">{{ progress() }}% · {{ wpmEstimate() }} words/min</span>
         </div>
+
         <div class="pbar"><i [style.width.%]="progress()"></i></div>
-        <div #viewport class="viewport" [style.font-size.px]="fontSize()" (scroll)="syncProgress()">
-          @for (line of paragraphs(); track $index) {
-            <p>{{ line }}</p>
-          }
+
+        <div class="stage-frame">
+          <div class="focus-band" aria-hidden="true"></div>
+          <div #viewport class="viewport" [class.mirrored]="mirrored()" [style.font-size.px]="fontSize()" (scroll)="syncProgress()">
+            @for (line of paragraphs(); track $index; let idx = $index) {
+              <p [class.lit]="idx === activePara()">{{ line }}</p>
+            }
+          </div>
         </div>
       </div>
     </div>
@@ -55,20 +59,24 @@ import { Component, ElementRef, NgZone, OnDestroy, computed, signal, viewChild }
   styles: [
     `
       .read-grid { display: grid; grid-template-columns: 1fr; gap: 18px; align-items: start; }
-      @media (min-width: 860px) { .read-grid { grid-template-columns: 0.95fr 1.05fr; } }
-      .box, .phone-box { padding: 18px; background: var(--bg-alt); border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03); display: flex; flex-direction: column; gap: 12px; }
-      .lbl { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.06em; color: var(--accent); }
-      .lbl.scrolling { animation: pulseSoft 1.2s ease-in-out infinite; }
+      @media (min-width: 860px) { .read-grid { grid-template-columns: 0.92fr 1.08fr; } }
+      .box, .prompter-stage { padding: 16px; background: var(--bg-alt); border: 1px solid var(--rule); border-radius: 6px; display: flex; flex-direction: column; gap: 12px; transition: opacity 0.3s ease; }
+      .box.ghost { opacity: 0.72; }
+      .box.ghost:hover, .box.ghost:focus-within { opacity: 1; }
+      .lbl { font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em; color: var(--fg-faint); }
       .row-wrap, .row-between { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
-      .chip, .btn-solid { height: 36px; padding: 0 14px; border: 1px solid var(--rule-strong); border-radius: 8px; font-family: var(--mono); font-size: 11px; background: var(--bg); color: var(--fg); }
-      .btn-solid { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+      .chip, .btn-solid { height: 34px; padding: 0 12px; border: 1px solid var(--rule-strong); border-radius: 4px; font-family: var(--mono); font-size: 11px; background: var(--bg); color: var(--fg); }
+      .chip.on, .btn-solid { background: var(--fg); color: var(--bg); border-color: var(--fg); }
       .fld { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--fg-soft); }
-      .fld textarea { padding: 10px; border: 1px solid var(--rule-strong); border-radius: 6px; background: var(--bg); color: var(--fg); font: inherit; font-size: 13px; }
+      .fld textarea { padding: 10px; border: 1px solid var(--rule-strong); border-radius: 4px; background: var(--bg); color: var(--fg); font: inherit; font-size: 13px; }
       .pbar { height: 4px; background: var(--rule); border-radius: 99px; overflow: hidden; }
       .pbar i { display: block; height: 100%; background: var(--accent); }
-      .viewport { height: clamp(220px, 42vh, 330px); overflow-y: auto; padding: 18px; background: var(--bg); border: 1px solid var(--rule-strong); border-radius: 10px; display: flex; flex-direction: column; gap: 14px; line-height: 1.65; color: var(--fg-soft); }
-      .err-box { padding: 8px 10px; border: 1px solid #b91c1c; border-radius: 6px; font-family: var(--mono); font-size: 11px; color: #b91c1c; background: var(--bg); animation: shakeX 0.3s ease; }
-      @media (max-width: 480px) { .box, .phone-box, .viewport { padding: 12px; } }
+      .stage-frame { position: relative; border-radius: 4px; border: 1px solid var(--rule-strong); background: var(--bg); overflow: hidden; }
+      .focus-band { position: absolute; top: 36%; left: 0; right: 0; height: 52px; border-top: 1px solid var(--accent); border-bottom: 1px solid var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); pointer-events: none; }
+      .viewport { height: clamp(230px, 42vh, 330px); overflow-y: auto; padding: 24px 20px; display: flex; flex-direction: column; gap: 16px; line-height: 1.65; color: var(--fg-faint); }
+      .viewport.mirrored { transform: scaleX(-1); }
+      .viewport p.lit { color: var(--fg); font-weight: 500; }
+      @media (max-width: 480px) { .box, .prompter-stage { padding: 12px; } .viewport { padding: 18px 14px; } }
     `,
   ],
 })
@@ -76,21 +84,25 @@ export class AppReaderComponent implements OnDestroy {
   private readonly viewportRef = viewChild<ElementRef<HTMLDivElement>>('viewport');
 
   protected readonly playing = signal(false);
+  protected readonly mirrored = signal(false);
   protected readonly speed = signal(2);
   protected readonly dir = signal<1 | -1>(1);
-  protected readonly fontSize = signal(15);
+  protected readonly fontSize = signal(17);
   protected readonly progress = signal(0);
   protected readonly errMsg = signal('');
   protected readonly scriptText = signal(
-    'Welcome to the hands-free Auto Scroll presentation utility.\n\nInstead of swiping manually during talks or tutorials, press Play Auto-Scroll above.\n\nYou can adjust speed dynamically from 0.5x to 5x, flip direction, or edit this script text live.\n\nWhen reading reaches the end of the page, the loop wraps back to the top smoothly.',
+    'Welcome to the hands-free presentation reader.\n\nPress Start Auto-Scroll to move text smoothly down the page while keeping your eyes steady inside the highlighted reading guide.\n\nChange the scroll speed anytime, turn on Mirror Text for glass camera rigs, or edit this script live.\n\nWhen reading reaches the bottom, scrolling returns smoothly to the top.',
   );
 
   protected readonly paragraphs = computed(() =>
-    this.scriptText()
-      .split('\n')
-      .map((s) => s.trim())
-      .filter(Boolean),
+    this.scriptText().split('\n').map((s) => s.trim()).filter(Boolean),
   );
+  protected readonly activePara = computed(() => {
+    const count = this.paragraphs().length;
+    if (!count) return 0;
+    return Math.min(count - 1, Math.floor((this.progress() / 100) * count));
+  });
+  protected readonly wpmEstimate = computed(() => Math.round(this.speed() * 65));
 
   private rafId: number | null = null;
   private accum = 0;
@@ -117,7 +129,7 @@ export class AppReaderComponent implements OnDestroy {
   protected togglePlay(): void {
     this.errMsg.set('');
     if (!this.scriptText().trim()) {
-      this.errMsg.set('Validation: Enter some script text before starting auto-scroll.');
+      this.errMsg.set('Write some script text before starting.');
       return;
     }
     const next = !this.playing();

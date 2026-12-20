@@ -41,6 +41,7 @@ import { AppVaultComponent } from './apps/app-vault.component';
               <button
                 type="button"
                 class="sw-btn"
+                [attr.title]="p.title"
                 [class.on]="p.index === activeId()"
                 (click)="goTo(p.index)"
               >
@@ -57,7 +58,7 @@ import { AppVaultComponent } from './apps/app-vault.component';
       <main class="app-main">
         <section class="story-strip">
           <div class="story-copy">
-            <span class="lbl">LIVE INTERACTIVE PRODUCT &middot; {{ project().stack }}</span>
+            <span class="lbl">INTERACTIVE WALKTHROUGH &middot; {{ project().stack }}</span>
             <p class="story-desc">{{ meta().kidSummary }}</p>
             <span class="try-hint">TRY THIS: {{ meta().tryPrompt }}</span>
           </div>
@@ -93,7 +94,11 @@ import { AppVaultComponent } from './apps/app-vault.component';
         </section>
 
         <footer class="demo-foot">
-          <span>Interactive concept app using fictional sample data &mdash; zero private client URLs or confidential data.</span>
+          <span>Interactive concept demo using sample data.</span>
+          <div class="foot-nav">
+            <button type="button" class="arch-toggle" (click)="stepDemo(-1)">&larr; Prev</button>
+            <button type="button" class="arch-toggle" (click)="stepDemo(1)">Next &rarr;</button>
+          </div>
         </footer>
       </main>
     </div>
@@ -113,7 +118,7 @@ import { AppVaultComponent } from './apps/app-vault.component';
       .app-main { width: min(1180px, 100%); margin: 0 auto; padding: 24px clamp(16px, 4vw, 36px) 48px; display: flex; flex-direction: column; gap: 20px; animation: popIn 0.35s var(--ease); }
       .story-strip { padding: 18px 20px; background: linear-gradient(135deg, var(--bg-alt), color-mix(in srgb, var(--accent) 7%, var(--bg))); border: 1px solid var(--rule-strong); border-left: 4px solid var(--accent); border-radius: 10px; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.04); display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
       .story-copy { display: flex; flex-direction: column; gap: 6px; max-width: 78ch; }
-      .lbl { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.06em; color: var(--accent); }
+      .lbl { font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.06em; color: var(--accent); display: inline-flex; align-items: center; gap: 7px; }
       .story-desc { font-size: 15.5px; color: var(--fg); line-height: 1.5; }
       .try-hint { font-family: var(--mono); font-size: 11.5px; color: var(--accent); font-weight: 500; }
       .arch-panel { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; animation: popIn 0.3s var(--ease); }
@@ -129,7 +134,8 @@ import { AppVaultComponent } from './apps/app-vault.component';
       .arch-card { padding: 16px; background: var(--bg-alt); border: 1px solid var(--rule); border-radius: 10px; display: flex; flex-direction: column; gap: 6px; }
       .muted { font-size: 12.5px; color: var(--fg-soft); }
       .code { padding: 8px; font-family: var(--mono); font-size: 10.5px; background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; white-space: pre-wrap; }
-      .demo-foot { padding-top: 14px; border-top: 1px solid var(--rule); font-family: var(--mono); font-size: 11px; color: var(--fg-faint); }
+      .demo-foot { padding-top: 14px; border-top: 1px solid var(--rule); font-family: var(--mono); font-size: 11px; color: var(--fg-faint); display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .foot-nav { display: flex; gap: 8px; }
     `,
   ],
 })
@@ -167,5 +173,11 @@ export class DemoShellComponent implements OnInit, OnDestroy {
 
   protected goTo(id: string): void {
     this.router.navigate(['/demo', id]);
+  }
+
+  protected stepDemo(delta: number): void {
+    const idx = PROJECTS_LIST.findIndex((p) => p.index === this.activeId());
+    const next = (idx + delta + PROJECTS_LIST.length) % PROJECTS_LIST.length;
+    this.goTo(PROJECTS_LIST[next].index);
   }
 }
